@@ -23,22 +23,19 @@ int main()
     {
         cout << A[i] << " ";
     }
+    int arr[]={*A};
 
     return (0);
 }
 
 void InSort(int B[], int n)
 {
-    int j, key;
     for (int i = 1; i < n; i++)
     {
-        key = B[i];
-        j = i - 1;
-        while (j >= 0 && B[j] > key)
-        {
-            B[j + 1] =B[j];
-            j = j - 1;
+        for( int j= i; j >0&&B[j]<B[j-1]; j--){
+            int swap = B[j];
+            B[j]=B[j-1];
+            B[j-1]=swap;
         }
-        B[j + 1] = key;
     }
 }
