@@ -9,7 +9,6 @@ int main()
     int n;
     cout << "enter number of elements of the array ";
     cin >> n;
-    int arr[n];
     A = new int[n];
     cout << "Enter the numbers for array: " << endl;
     for (int i = 1; i < n; i++)
