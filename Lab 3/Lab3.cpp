@@ -12,7 +12,7 @@ int main()
     int arr[n];
     A = new int[n];
     cout << "Enter the numbers for array: " << endl;
-    for (int i = 0; i < n; i++)
+    for (int i = 1; i < n; i++)
     {
         cin >> A[i];
     }
