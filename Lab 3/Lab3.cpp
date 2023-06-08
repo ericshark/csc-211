@@ -36,7 +36,7 @@ void InSort(int B[], int n)
         j = i - 1;
         while (j >= 0 && B[j] > key)
         {
-            B[j + 1] = B[j];
+            B[j + 1] =B[j];
             j = j - 1;
         }
         B[j + 1] = key;
