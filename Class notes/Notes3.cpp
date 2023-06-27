@@ -21,9 +21,13 @@ class Temp{
 int main(){
     Temp object;
 
-float *ptr;
-float a =  7;
-cout << ptr;
+int *parr;
+int a[] =  {4,5};
+parr= &a[0];
+int *c;
+c= (a+1);
+cout<< *c;
+
 
 
 
