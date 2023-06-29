@@ -10,12 +10,12 @@ private:
 public:
     Stack(int length){
         top=-1;
-        this->length=length;
-        stackarray=new int[this->length];
+        length=length;
+        stackarray=new int[length];
     };
     
     bool isFull(){
-        return(top==this->length-1);
+        return(top==length-1);
     }
     
     bool isEmpty(){
@@ -35,12 +35,12 @@ public:
     }
     
     bool Extend(int e){
-        return Push(e); // behave same as push
+        return Push(e); 
     }
 };
 
 int main(){
-    Stack S1(20), S2(20), S2_copy(20);
+    Stack S1(20), S2(20), S2_copy(20), temp(20);
 
     for( int i=4; i<=9; i++){
         S1.Push(i);
@@ -48,12 +48,18 @@ int main(){
 
     for( int i=10; i<=15; i++){
         S2.Push(i);
-        S2_copy.Push(i);
+        S2_copy.Push(i); 
     }
 
     int S2_value;
-    while(!S1.isFull() && S2.Pop(S2_value)){
-        S1.Extend(S2_value);
+    while(S2.Pop(S2_value)) {
+        temp.Push(S2_value);
+    }
+
+   
+    int temp_value;
+    while(!S1.isFull() && temp.Pop(temp_value)){
+        S1.Extend(temp_value);
     }
 
     int popElement;
