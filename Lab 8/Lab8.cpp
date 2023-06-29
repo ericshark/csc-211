@@ -23,7 +23,7 @@ public:
     }
 
     bool IsEmpty() {
-        return (rear == -1);
+        return (rear < front);
     }
 
     bool enqueue(int a) {
@@ -39,45 +39,44 @@ public:
         if (IsEmpty()) 
             return false;
         else {
-            a = arr_queue[front++];  
-            if (front > rear) {  // Reset front and rear when queue becomes empty
-                front = 0;
-                rear = -1;
-            }
+            a = arr_queue[front++];
             return true;
         }
     }
 
-    void display() {
-        cout << "\n## Queue Size : " << (rear - front + 1);
-        for (int i = front; i <= rear; i++)
-            cout << "\n## Position : " << i << " , Value  : " << arr_queue[i];
+    bool Merge(Queue &S){
+        if (S.IsEmpty())
+            return false;
+        else{
+            while(!S.IsEmpty()) {
+                int value;
+                S.dequeue(value);
+                if(!enqueue(value)) {
+                    return false;
+                }
+            }
+            return true;
+        }
     }
 };
 
 int main() {
     Queue Q1(100), Q2(100);
 
-    for (int i = 100; i <= 130; i++) {
+    for (int i = 10; i <= 20; i++) {
         Q1.enqueue(i);
     }
 
-    cout << "Dequeued elements from Q1: ";
-    while (!Q1.IsEmpty()) {
-        int value;
-        Q1.dequeue(value);
-        cout << value << " ";
-    }
-    cout << endl;
-
-    for (int i = 1000; i <= 1090; i++) {
+    for (int i = 30; i <= 40; i++) {
         Q2.enqueue(i);
     }
 
-    cout << "Dequeued elements from Q2: ";
-    while (!Q2.IsEmpty()) {
+    Q1.Merge(Q2);
+
+    cout << "Dequeued elements after merging Q1 and Q2: ";
+    while (!Q1.IsEmpty()) {
         int value;
-        Q2.dequeue(value);
+        Q1.dequeue(value);
         cout << value << " ";
     }
     cout << endl;
