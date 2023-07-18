@@ -17,6 +17,15 @@ public:
         max_size = size;
         arr_queue = new int[max_size];
     }
+    Queue(const Queue& s){
+        max_size=s.max_size;
+        front =s.front;
+        rear=s.rear;
+        arr_queue=new int[max_size];
+        for(int i = 0; i <= max_size; i++) {
+            arr_queue[i] = s.arr_queue[i];
+        }
+    }
 
     bool IsFull() {
         return (rear == max_size - 1);
