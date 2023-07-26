@@ -15,7 +15,7 @@ class Queue{
         Maxsize=size;
         front=0;
         rear=0;
-        Queu_array= new T[Maxsize];
+        Queu_array= new T[];
             }
 
     bool IsFull() {
